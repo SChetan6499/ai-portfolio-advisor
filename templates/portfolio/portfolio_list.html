@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Portfolio{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+
+    <h2>My Portfolio</h2>
+
+    <a href="{% url 'add_holding' %}"
+       class="btn btn-success">
+
+        Add Holding
+
+    </a>
+
+</div>
+
+{% if holdings %}
+
+<table class="table table-bordered table-hover">
+
+    <thead>
+
+        <tr>
+
+            <th>Ticker</th>
+            <th>Company</th>
+            <th>Qty</th>
+            <th>Buy Price</th>
+            <th>Exchange</th>
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for holding in holdings %}
+
+        <tr>
+
+            <td>{{ holding.ticker }}</td>
+
+            <td>{{ holding.company_name }}</td>
+
+            <td>{{ holding.quantity }}</td>
+
+            <td>₹ {{ holding.buy_price }}</td>
+
+            <td>{{ holding.exchange }}</td>
+
+            <td>
+
+                <a
+                   class="btn btn-warning btn-sm"
+                   href="{% url 'edit_holding' holding.id %}">
+
+                    Edit
+
+                </a>
+
+                <a
+                   class="btn btn-danger btn-sm"
+                   href="{% url 'delete_holding' holding.id %}">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="alert alert-info">
+
+    No holdings found.
+
+</div>
+
+{% endif %}
+
+{% endblock %}

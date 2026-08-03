@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+<div class="card-body">
+
+<h3>
+
+Delete Holding
+
+</h3>
+
+<p>
+
+Are you sure you want to delete
+
+<strong>
+
+{{ holding.company_name }}
+
+</strong> ?
+
+</p>
+
+<form method="post">
+
+{% csrf_token %}
+
+<button class="btn btn-danger">
+
+Delete
+
+</button>
+
+<a href="{% url 'portfolio_list' %}"
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}
