@@ -1,0 +1,31 @@
+body {
+    background-color: #f8f9fa;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.navbar {
+    background: #ffffff;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.card {
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card h6 {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+footer {
+    background: #ffffff;
+}
