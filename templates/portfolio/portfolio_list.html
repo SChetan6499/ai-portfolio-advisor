@@ -17,7 +17,7 @@
 
 </div>
 
-{% if holdings %}
+{% if portfolio %}
 
 <table class="table table-bordered table-hover">
 
@@ -29,7 +29,11 @@
             <th>Company</th>
             <th>Qty</th>
             <th>Buy Price</th>
-            <th>Exchange</th>
+            <th>Current Price</th>
+            <th>Investment</th>
+            <th>Current Value</th>
+            <th>P/L</th>
+            <th>Return %</th>
             <th>Actions</th>
 
         </tr>
@@ -38,17 +42,17 @@
 
     <tbody>
 
-        {% for holding in holdings %}
+        {% for item in portfolio %}
 
         <tr>
 
-            <td>{{ holding.ticker }}</td>
+            <td>{{ item.holding.stock.ticker }}</td>
 
-            <td>{{ holding.company_name }}</td>
+            <td>{{ item.holding.stock.company_name }}</td>
 
-            <td>{{ holding.quantity }}</td>
+            <td>{{ item.holding.quantity }}</td>
 
-            <td>₹ {{ holding.buy_price }}</td>
+            <td>₹ {{ item.holding.buy_price }}</td>
 
             <td>{{ holding.exchange }}</td>
 
@@ -56,7 +60,7 @@
 
                 <a
                    class="btn btn-warning btn-sm"
-                   href="{% url 'edit_holding' holding.id %}">
+                   href="{% url 'edit_holding'item.holding.id %}">
 
                     Edit
 
@@ -64,7 +68,7 @@
 
                 <a
                    class="btn btn-danger btn-sm"
-                   href="{% url 'delete_holding' holding.id %}">
+                   href="{% url 'delete_holding' item.holding.id %}">
 
                     Delete
 

@@ -4,19 +4,32 @@ from django.shortcuts import render, redirect, get_object_or_404
 
 from .forms import HoldingForm
 from .models import Holding
-
+from .services.portfolio_service import PortfolioService
 
 @login_required
 def portfolio_list(request):
+
     holdings = Holding.objects.filter(
         user=request.user
-    ).order_by("ticker")
+    ).select_related(
+        "stock",
+        "stock__sector",
+    )
+
+    portfolio = []
+
+    for holding in holdings:
+        portfolio.append(
+            PortfolioService.calculate_holding(
+                holding
+            )
+        )
 
     return render(
         request,
         "portfolio/portfolio_list.html",
         {
-            "holdings": holdings
+            "portfolio": portfolio
         },
     )
 
@@ -91,7 +104,8 @@ def edit_holding(request, pk):
         request,
         "portfolio/add_holding.html",
         {
-            "form": form
+            "form": form,
+            "is_edit": True,
         },
     )
 
@@ -111,7 +125,7 @@ def delete_holding(request, pk):
 
         messages.success(
             request,
-            "Holding deleted."
+            "Holding deleted successfully."
         )
 
         return redirect("portfolio_list")

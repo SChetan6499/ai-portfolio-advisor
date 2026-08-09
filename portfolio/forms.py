@@ -1,35 +1,48 @@
 from django import forms
-from .models import Holding
+
+from .models import Holding, Stock
 
 
 class HoldingForm(forms.ModelForm):
+
     purchase_date = forms.DateField(
         widget=forms.DateInput(
             attrs={
                 "type": "date",
-                "class": "form-control"
+                "class": "form-control",
             }
         )
+    )
+
+    stock = forms.ModelChoiceField(
+        queryset=Stock.objects.all().order_by("ticker"),
+        empty_label="Select Stock",
+        widget=forms.Select(
+            attrs={
+                "class": "form-select",
+            }
+        ),
     )
 
     class Meta:
         model = Holding
 
         fields = [
-            "ticker",
-            "company_name",
-            "sector",
+            "stock",
             "quantity",
             "buy_price",
             "purchase_date",
-            "exchange",
         ]
 
         widgets = {
-            "ticker": forms.TextInput(attrs={"class": "form-control"}),
-            "company_name": forms.TextInput(attrs={"class": "form-control"}),
-            "sector": forms.Select(attrs={"class": "form-select"}),
-            "quantity": forms.NumberInput(attrs={"class": "form-control"}),
-            "buy_price": forms.NumberInput(attrs={"class": "form-control"}),
-            "exchange": forms.Select(attrs={"class": "form-select"}),
+            "quantity": forms.NumberInput(
+                attrs={
+                    "class": "form-control",
+                }
+            ),
+            "buy_price": forms.NumberInput(
+                attrs={
+                    "class": "form-control",
+                }
+            ),
         }
