@@ -1,10 +1,13 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
-
+from decimal import Decimal
 from .forms import HoldingForm
 from .models import Holding
-from .services.portfolio_service import PortfolioService
+from portfolio.services.market_service import get_current_price
+from .services.ai_advisor import generate_advice
+from .services.gemini_service import get_portfolio_advice
+import markdown
 
 @login_required
 def portfolio_list(request):
@@ -16,20 +19,74 @@ def portfolio_list(request):
         "stock__sector",
     )
 
-    portfolio = []
+    total_portfolio_value = 0
+    total_investment = 0
+    total_profit_loss = 0
 
     for holding in holdings:
-        portfolio.append(
-            PortfolioService.calculate_holding(
-                holding
-            )
+
+        current_price = get_current_price(
+            holding.stock.yahoo_symbol
         )
+
+        investment = (
+            holding.buy_price *
+            holding.quantity
+        )
+
+        holding.investment = investment
+
+        if current_price:
+
+            current_price = Decimal(str(current_price))
+
+            holding.current_price = current_price
+
+            holding.market_value = (
+                current_price * holding.quantity
+            )
+
+            total_portfolio_value += (
+                holding.market_value
+            )
+
+        else:
+
+            holding.current_price = 0
+
+            holding.market_value = 0
+
+        profit_loss = (
+            holding.market_value -
+            investment
+        )
+
+        holding.profit_loss = profit_loss
+
+        total_portfolio_value += holding.market_value
+        total_investment += investment
+        total_profit_loss += profit_loss
+
+    if total_investment > 0:
+
+        return_percent = (
+            total_profit_loss /
+            total_investment
+        ) * 100
+
+    else:
+
+        return_percent = 0
 
     return render(
         request,
         "portfolio/portfolio_list.html",
         {
-            "portfolio": portfolio
+            "holdings": holdings,
+            "total_portfolio_value": total_portfolio_value,
+            "total_investment": total_investment,
+            "total_profit_loss": total_profit_loss,
+            "return_percent": return_percent,
         },
     )
 
@@ -64,7 +121,7 @@ def add_holding(request):
         request,
         "portfolio/add_holding.html",
         {
-            "form": form
+            "form": form,
         },
     )
 
@@ -98,7 +155,9 @@ def edit_holding(request, pk):
 
     else:
 
-        form = HoldingForm(instance=holding)
+        form = HoldingForm(
+            instance=holding
+        )
 
     return render(
         request,
@@ -128,12 +187,61 @@ def delete_holding(request, pk):
             "Holding deleted successfully."
         )
 
-        return redirect("portfolio_list")
+        return redirect(
+            "portfolio_list"
+        )
 
     return render(
         request,
         "portfolio/delete_holding.html",
         {
-            "holding": holding
+            "holding": holding,
         },
+    )
+    
+@login_required
+def ai_advisor(request):
+
+    holdings = Holding.objects.filter(
+        user=request.user
+    ).select_related(
+        "stock",
+        "stock__sector",
+    )
+
+    portfolio_data = []
+
+    for holding in holdings:
+
+        portfolio_data.append(
+            {
+                "ticker": holding.stock.ticker,
+                "company": holding.stock.company_name,
+                "sector": (
+                    holding.stock.sector.name
+                    if holding.stock.sector
+                    else "Unknown"
+                ),
+                "quantity": holding.quantity,
+            }
+        )
+
+    ai_response = get_portfolio_advice(
+        portfolio_data
+    )
+    
+    formatted_response = markdown.markdown(
+    ai_response,
+    extensions=["extra"]
+)
+    # print("=" * 50)
+    # print(ai_response)
+    # print("=" * 50)
+
+    return render(
+        request,
+        "portfolio/ai_advisor.html",
+        {
+            "ai_response": formatted_response,
+        }
     )

@@ -4,94 +4,91 @@
 
 {% block content %}
 
-<div class="d-flex justify-content-between mb-4">
+<div class="container mt-4">
 
-    <h2>My Portfolio</h2>
+    <div class="d-flex justify-content-between mb-3">
+        <h2>My Portfolio</h2>
 
-    <a href="{% url 'add_holding' %}"
-       class="btn btn-success">
+        <a href="{% url 'add_holding' %}"
+           class="btn btn-success">
+            Add Holding
+        </a>
+    </div>
 
-        Add Holding
+    <div class="alert alert-info">
+        <strong>Total Portfolio Value:</strong>
+        ₹ {{ total_portfolio_value|floatformat:2 }}
+    </div>
 
-    </a>
+    {% if holdings %}
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+
+            <tr>
+                <th>Ticker</th>
+                <th>Company</th>
+                <th>Sector</th>
+                <th>Qty</th>
+                <th>Buy Price</th>
+                <th>Current Price</th>
+                <th>Current Value</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for holding in holdings %}
+
+            <tr>
+
+                <td>{{ holding.stock.ticker }}</td>
+
+                <td>{{ holding.stock.company_name }}</td>
+
+                <td>{{ holding.stock.sector }}</td>
+
+                <td>{{ holding.quantity }}</td>
+
+                <td>₹ {{ holding.buy_price }}</td>
+
+                <td>₹ {{ holding.current_price|floatformat:2 }}</td>
+
+                <td>₹ {{ holding.market_value|floatformat:2 }}</td>
+
+                <td>
+
+                    <a href="{% url 'edit_holding' holding.id %}"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'delete_holding' holding.id %}"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <div class="alert alert-warning">
+            No holdings found.
+        </div>
+
+    {% endif %}
 
 </div>
-
-{% if portfolio %}
-
-<table class="table table-bordered table-hover">
-
-    <thead>
-
-        <tr>
-
-            <th>Ticker</th>
-            <th>Company</th>
-            <th>Qty</th>
-            <th>Buy Price</th>
-            <th>Current Price</th>
-            <th>Investment</th>
-            <th>Current Value</th>
-            <th>P/L</th>
-            <th>Return %</th>
-            <th>Actions</th>
-
-        </tr>
-
-    </thead>
-
-    <tbody>
-
-        {% for item in portfolio %}
-
-        <tr>
-
-            <td>{{ item.holding.stock.ticker }}</td>
-
-            <td>{{ item.holding.stock.company_name }}</td>
-
-            <td>{{ item.holding.quantity }}</td>
-
-            <td>₹ {{ item.holding.buy_price }}</td>
-
-            <td>{{ holding.exchange }}</td>
-
-            <td>
-
-                <a
-                   class="btn btn-warning btn-sm"
-                   href="{% url 'edit_holding'item.holding.id %}">
-
-                    Edit
-
-                </a>
-
-                <a
-                   class="btn btn-danger btn-sm"
-                   href="{% url 'delete_holding' item.holding.id %}">
-
-                    Delete
-
-                </a>
-
-            </td>
-
-        </tr>
-
-        {% endfor %}
-
-    </tbody>
-
-</table>
-
-{% else %}
-
-<div class="alert alert-info">
-
-    No holdings found.
-
-</div>
-
-{% endif %}
 
 {% endblock %}

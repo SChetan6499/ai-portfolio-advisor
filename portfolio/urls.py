@@ -27,4 +27,10 @@ urlpatterns = [
         name="delete_holding",
     ),
 
+    path(
+        "advisor/",
+        views.ai_advisor,
+        name="ai_advisor",
+    ),
+
 ]
