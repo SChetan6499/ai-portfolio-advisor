@@ -32,5 +32,10 @@ urlpatterns = [
         views.ai_advisor,
         name="ai_advisor",
     ),
+    path(
+    "news/",
+    views.portfolio_news,
+    name="portfolio_news",
+),
 
 ]

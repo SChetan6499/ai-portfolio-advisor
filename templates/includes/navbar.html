@@ -2,60 +2,48 @@
 
     <div class="container">
 
-        <a class="navbar-brand fw-bold text-primary"
-           href="{% url 'home' %}">
+        <a class="navbar-brand fw-bold text-primary" href="{% url 'home' %}">
             AI Portfolio Advisor
         </a>
 
-        <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
 
             <span class="navbar-toggler-icon"></span>
 
         </button>
 
-        <div
-            class="collapse navbar-collapse"
-            id="navbarNav">
+        <div class="collapse navbar-collapse" id="navbarNav">
 
             <ul class="navbar-nav ms-auto">
 
                 {% if user.is_authenticated %}
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{% url 'dashboard' %}">
+                    <a class="nav-link" href="{% url 'dashboard' %}">
                         Dashboard
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                        href="{% url 'portfolio_list' %}">
+                    <a class="nav-link" href="{% url 'portfolio_list' %}">
                         Portfolio
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="#">
+                    <a class="nav-link" href="#">
                         AI Advisor
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="#">
+                    <a class="nav-link" href="{% url 'portfolio_news' %}">
                         News
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="btn btn-outline-danger ms-2"
-                       href="{% url 'logout' %}">
+                    <a class="btn btn-outline-danger ms-2" href="{% url 'logout' %}">
                         Logout
                     </a>
                 </li>
@@ -63,15 +51,13 @@
                 {% else %}
 
                 <li class="nav-item">
-                    <a class="nav-link"
-                       href="{% url 'login' %}">
+                    <a class="nav-link" href="{% url 'login' %}">
                         Login
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="btn btn-primary ms-2"
-                       href="{% url 'register' %}">
+                    <a class="btn btn-primary ms-2" href="{% url 'register' %}">
                         Register
                     </a>
                 </li>

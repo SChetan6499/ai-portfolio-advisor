@@ -8,6 +8,7 @@ from portfolio.services.market_service import get_current_price
 from .services.ai_advisor import generate_advice
 from .services.gemini_service import get_portfolio_advice
 import markdown
+from .services.news_service import get_stock_news
 
 @login_required
 def portfolio_list(request):
@@ -244,4 +245,39 @@ def ai_advisor(request):
         {
             "ai_response": formatted_response,
         }
+    )
+    
+@login_required
+def portfolio_news(request):
+
+    holdings = Holding.objects.filter(
+        user=request.user
+    ).select_related("stock")
+
+    all_news = []
+
+    for holding in holdings:
+
+        symbol = holding.stock.yahoo_symbol
+
+        if symbol:
+
+            news_items = get_stock_news(symbol)
+
+            for item in news_items:
+
+                all_news.append(
+                    {
+                        "ticker": holding.stock.ticker,
+                        "title": item.get("title"),
+                        "link": item.get("link"),
+                    }
+                )
+
+    return render(
+        request,
+        "portfolio/news.html",
+        {
+            "news_list": all_news,
+        },
     )

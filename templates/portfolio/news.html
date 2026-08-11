@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Portfolio News{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Portfolio News
+</h2>
+
+{% for news in news_list %}
+
+<div class="card mb-3">
+
+    <div class="card-body">
+
+        <h5>
+            {{ news.ticker }}
+        </h5>
+
+        <p>
+            {{ news.title }}
+        </p>
+
+        <a href="{{ news.link }}" target="_blank" class="btn btn-primary btn-sm">
+            Read More
+        </a>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<p>
+    No news found.
+</p>
+
+{% endfor %}
+
+{% endblock %}

@@ -12,6 +12,10 @@ from portfolio.services.market_service import get_current_price
 
 from portfolio.models import Holding
 from portfolio.services.market_service import get_current_price
+from django.contrib.auth import logout
+from django.shortcuts import redirect
+
+
 
 
 def home(request):
@@ -105,3 +109,8 @@ def dashboard(request):
             "risk_level": risk_level,
         },
     )
+    
+    
+def user_logout(request):
+    logout(request)
+    return redirect("login")

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}
+Market News
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">
+    Market News
+</h1>
+
+<div class="card mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        <h5>
+            AI Market Summary
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <pre style="
+        white-space: pre-wrap;
+        font-family: inherit;
+        ">
+{{ ai_summary }}
+        </pre>
+
+    </div>
+
+</div>
+
+{% for news in news_items %}
+
+<div class="card mb-3">
+
+    <div class="card-body">
+
+        <h5>
+            {{ news.title }}
+        </h5>
+
+        <p>
+            {{ news.summary|safe }}
+        </p>
+
+        <a href="{{ news.link }}" target="_blank" class="btn btn-primary">
+
+            Read More
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}
